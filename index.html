@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Estudos | Controle de desempenho</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">CE</div><div><b>Central de Estudos</b><small>CONCURSOS • 2027</small></div></div>
+    <div class="side-label">PAINEL</div>
+    <button class="nav active" data-view="month"><span>▦</span> Visão do mês</button>
+    <button class="nav" data-view="journey"><span>◷</span> Minha jornada</button>
+    <button class="nav" data-view="subjects"><span>▤</span> Desempenho por matéria</button>
+    <div class="side-tip"><b>Constância vence intensidade.</b><p>Um pouco melhor a cada dia. Registre, revise e continue.</p></div>
+    <div class="side-bottom">SEU PLANO • SEU RITMO • SUA APROVAÇÃO</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="crumb">CENTRAL / <span id="crumb">VISÃO DO MÊS</span></div><h1 id="pageTitle">Visão do mês</h1></div><div class="top-actions"><label class="month-select">Mês de referência <input id="month" type="month" value="2027-01"></label><a class="print" href="/api/backup" download>Exportar backup</a><label class="print">Importar backup<input id="importFile" type="file" accept=".json,application/json" hidden></label><button class="print" onclick="window.print()">Imprimir / PDF</button></div></header>
+
+    <section id="monthView" class="view">
+      <div class="kpi-grid">
+        <article class="kpi"><div class="kpi-label">Dias estudados</div><div class="kpi-row"><strong id="daysKpi">0 / 31</strong><div class="ring" id="daysRing"><span id="daysRingText">0%</span></div></div><small>Meta de constância mensal</small></article>
+        <article class="kpi"><div class="kpi-label">Total de questões</div><strong id="questionsKpi">0 / 1.500</strong><div class="progress"><i id="questionsBar"></i></div><small>Meta mensal configurável em breve</small></article>
+        <article class="kpi"><div class="kpi-label">Total de acertos</div><strong class="green" id="correctKpi">0</strong><small id="percentKpi">0% de aproveitamento</small></article>
+        <article class="kpi"><div class="kpi-label">Média das notas</div><strong id="ratingKpi">0.0 / 5</strong><div class="stars">★★★★★</div><small>Autoavaliação dos dias registrados</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel calendar-panel">
+          <div class="panel-head"><div><span class="overline">ROTINA E CONSTÂNCIA</span><h2>Calendário de estudos</h2></div><div class="legend"><span><i class="green-dot"></i> Estudou</span><span><i class="gray-dot"></i> Sem registro</span></div></div>
+          <div class="weekdays"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+          <div class="calendar" id="calendar"></div>
+          <div class="calendar-foot">Selecione um dia para registrar horas, questões, acertos e sua avaliação.</div>
+        </section>
+        <div class="right-column">
+          <section class="panel meter-panel"><div class="panel-head"><div><span class="overline">QUALIDADE DO ESTUDO</span><h2>Medidor de acertos do mês</h2></div><b class="pill" id="levelPill">Sem dados</b></div>
+            <div class="meter-number" id="meterNumber">0%</div><div class="meter"><div id="meterFill"></div><b id="meterMarker">0%</b></div><div class="meter-ticks"><span>0%</span><span>60%</span><span>75%</span><span>85%</span><span>100%</span></div>
+            <div class="meter-legend"><span><i class="red-dot"></i>Crítico &lt;60%</span><span><i class="amber-dot"></i>Regular 60–75%</span><span><i class="teal-dot"></i>Bom 75–85%</span><span><i class="green-dot"></i>Elite &gt;85%</span></div>
+          </section>
+          <section class="panel chart-panel"><div class="panel-head"><div><span class="overline">RITMO DIÁRIO</span><h2>Evolução de acertos</h2></div></div><div id="dailyChart" class="line-chart"></div></section>
+          <section class="panel notes-panel"><div class="panel-head"><div><span class="overline">PLANO DE AÇÃO</span><h2>Anotações / pontos fracos</h2></div></div><textarea id="notes" placeholder="Ex.: revisar controle de constitucionalidade..."></textarea></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="journeyView" class="view hidden">
+      <div class="journey-intro"><div><span class="overline">VISÃO DE LONGO PRAZO</span><h2>Sua jornada de preparação</h2><p>Acompanhe a evolução acumulada desde o início do seu projeto de estudos.</p></div><div class="journey-badge">2027 <small>ANO DE EVOLUÇÃO</small></div></div>
+      <div class="kpi-grid journey-kpis">
+        <article class="kpi"><div class="kpi-label">Dias com estudo</div><strong id="allDays">0</strong><small>Somatório de todos os meses</small></article>
+        <article class="kpi"><div class="kpi-label">Questões resolvidas</div><strong id="allQuestions">0</strong><small>Volume total de prática</small></article>
+        <article class="kpi"><div class="kpi-label">Acertos acumulados</div><strong class="green" id="allCorrect">0</strong><small id="allPercent">0% de aproveitamento</small></article>
+        <article class="kpi"><div class="kpi-label">Horas estudadas</div><strong id="allHours">0h</strong><small>Tempo dedicado à preparação</small></article>
+      </div>
+      <div class="panel annual-panel"><div class="panel-head"><div><span class="overline">CONSISTÊNCIA AO LONGO DO ANO</span><h2>Resumo dos 12 meses</h2></div><span class="subtle">Clique em um mês para abrir seus registros</span></div><div class="month-grid" id="monthGrid"></div></div>
+      <div class="panel annual-chart-panel"><div class="panel-head"><div><span class="overline">PROGRESSO ACUMULADO</span><h2>Questões por mês</h2></div></div><div id="annualBars" class="annual-bars"></div></div>
+      <div class="journey-message"><b>O objetivo é construir uma trajetória sustentável.</b><span>Compare seus meses, identifique períodos de queda e valorize cada avanço.</span></div>
+    </section>
+
+    <section id="subjectsView" class="view hidden">
+      <div class="journey-intro"><div><span class="overline">ANÁLISE DE RESULTADOS</span><h2>Desempenho por matéria</h2><p>Entenda onde está seu melhor aproveitamento e onde concentrar as revisões.</p></div></div>
+      <div class="panel annual-panel"><div class="panel-head"><div><span class="overline">O QUE FOI ESTUDADO EM CADA DIA</span><h2>Calendário por matéria</h2></div><span class="subtle">Escolha o mês acima e clique em um dia para registrar</span></div><div class="weekdays"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div><div class="calendar" id="subjectCalendar"></div></div>
+      <div class="panel subject-panel annual-panel"><div class="panel-head"><div><span class="overline">CALCULADO PELOS REGISTROS DIÁRIOS</span><h2>Todas as datas</h2></div><span class="subtle">Menor aproveitamento primeiro</span></div><div id="autoSubjects"></div></div>
+      <div class="panel subject-panel"><div class="panel-head"><div><span class="overline">CADASTRO DE DISCIPLINAS</span><h2>Cadastro manual (separado)</h2></div></div><div class="subject-add"><input id="subjectName" placeholder="Nome da matéria"><input id="subjectQuestions" type="number" min="0" placeholder="Questões"><input id="subjectCorrect" type="number" min="0" placeholder="Acertos"><button id="addSubject">Adicionar</button></div><div id="subjectList"></div></div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="modal"><div class="modal"><button class="close" id="closeModal">×</button><span class="overline" id="modalDate">DIA 01</span><h2>Registro diário</h2><label class="check-row"><input id="dayStudied" type="checkbox"> Estudei neste dia</label><fieldset class="subject-checks" id="daySubjects"><legend>Quais matérias você estudou?</legend></fieldset><div class="modal-fields"><label>Nota do dia<select id="dayRating"><option value="0">Sem nota</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div><div id="subjectDetails"></div><p class="modal-hint">O total do dia é a soma das matérias. Os acertos não podem ser maiores que as questões.</p><button class="save" id="saveDay">Salvar registro</button></div></div>
+<script src="script.js"></script>
+</body></html>
